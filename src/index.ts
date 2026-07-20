@@ -29,6 +29,7 @@ program
       console.log(chalk.green(`Normalized question details successfully!`));
 
       const workspacePath = await generateWorkspace(normalized, process.cwd());
+      console.log(chalk.blue(`\nWorkspace ready at ${workspacePath}`));
 
       console.log(chalk.white(`Question Info:`));
       console.log(chalk.white(`ID: ${normalized.questionFrontendId}`));
