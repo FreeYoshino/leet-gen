@@ -23,7 +23,7 @@ export interface LeetCodeQuestion {
 /**
  * GraphQL API 最外層回傳的資料結構
  */
-export interface LeetCodeGraphQLResponse{
+export interface LeetCodeGraphQLResponse {
   data: {
     question: LeetCodeQuestion | null; // 題目詳細資訊
   };
@@ -31,4 +31,20 @@ export interface LeetCodeGraphQLResponse{
   errors?: Array<{
     message: string; // 錯誤訊息
   }>;
+}
+
+/**
+ * 經過資料處理後，可直接用於生成文件的題目資料結構
+ */
+export interface NormalizedProblem {
+  /** 題目編號 */
+  questionFrontendId: string;
+  /** 題目標題 */
+  title: string;
+  /** 題目標題slug */
+  titleSlug: string;
+  /** 題目內容(Markdown 格式) */
+  content: string;
+  /** TypeScript 的模板 */
+  tsCodeSnippet: string;
 }
