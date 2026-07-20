@@ -2,6 +2,7 @@ import { program } from 'commander';
 import chalk from 'chalk';
 import { parseLeetCodeURL, ParsedLeetCodeURL } from './utils/parser.js';
 import { fetchQuestionDetail } from './core/api.js';
+import { normalizeResponse } from './utils/normalizer.js';
 
 program
   .name('leet-gen')
@@ -22,14 +23,22 @@ program
 
       const questionInfo = await fetchQuestionDetail(parsedURL.problemSlug);
       console.log(chalk.green(`Fetched question details successfully!`));
+
+      const normalized = normalizeResponse(questionInfo);
+      console.log(chalk.green(`Normalized question details successfully!`));
+
       console.log(chalk.white(`Question Info:`));
-      console.log(
-        chalk.white(`ID: ${questionInfo.question!.questionFrontendId}`),
-      );
-      console.log(chalk.white(`Title: ${questionInfo.question!.title}`));
+      console.log(chalk.white(`ID: ${normalized.questionFrontendId}`));
+      console.log(chalk.white(`Title: ${normalized.title}`));
+      console.log(chalk.white(`Slug: ${normalized.titleSlug}`));
       console.log(
         chalk.white(
-          `Content: ${questionInfo.question!.content.substring(0, 100)}...`,
+          `TS Code Snippet: ${normalized.tsCodeSnippet.substring(0, 50)}...`,
+        ),
+      );
+      console.log(
+        chalk.white(
+          `Content (Markdown preview):${normalized.content.substring(0, 100)}...`,
         ),
       );
     } catch (error) {
