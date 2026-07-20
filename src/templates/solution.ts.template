@@ -1,35 +1,35 @@
 /**
-   * 題號：{{questionFrontendId}}
-   * 題目：{{title}}
-   * 連結：https://leetcode.com/problems/{{titleSlug}}/description/
-   * 時間複雜度：
-   * 空間複雜度：
-   * 解題思路：
-   */
+* 題號：{{questionFrontendId}}
+* 題目：{{title}}
+* 連結：https://leetcode.com/problems/{{titleSlug}}/description/
+* 時間複雜度：
+* 空間複雜度：
+* 解題思路：
+*/
 
-  // --- LeetCode 提供的程式碼模板 ---
-  {{tsCodeSnippet}}
+// --- LeetCode 提供的程式碼模板 ---
+{{tsCodeSnippet}}
 
-  // --- 測試案例 ---
-  interface TestCase {
-    input: unknown; // TODO: 根據題目參數調整型別
-    answer: unknown; // TODO: 根據題目回傳型別調整型別
-  }
+// --- 測試案例 ---
+interface TestCase {
+  input: unknown; // TODO: 根據題目參數調整型別
+  answer: unknown; // TODO: 根據題目回傳型別調整型別
+}
 
-  const testCases: TestCase[] = [
-    // TODO: 填入測試案例
-    // {
-    //   input: ...,
-    //   answer: ...,
-    // },
-  ];
+const testCases: TestCase[] = [
+  // TODO: 填入測試案例
+  // {
+  //   input: ...,
+  //   answer: ...,
+  // },
+];
 
-  testCases.forEach(({ input, answer }, index) => {
-    // TODO: 更改呼叫的函式名稱與上方模板一致
-    const result = solve(input as any);
-    console.log(`Case ${index + 1}:`);
-    console.log(`Input: ${JSON.stringify(input)}`);
-    console.log(`Output: ${JSON.stringify(result)}`);
-    console.log(`Expected: ${JSON.stringify(answer)}`);
-    console.log('-----------------------------');
-  });
+testCases.forEach(({ input, answer }, index) => {
+  // TODO: 更改呼叫的函式名稱與上方模板一致
+  const result = solve(input as any);
+  console.log(`Case ${index + 1}:`);
+  console.log(`Input: ${JSON.stringify(input)}`);
+  console.log(`Output: ${JSON.stringify(result)}`);
+  console.log(`Expected: ${JSON.stringify(answer)}`);
+  console.log('-----------------------------');
+});
