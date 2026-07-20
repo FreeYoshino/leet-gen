@@ -12,15 +12,13 @@ import { htmlToMarkdown } from './html-to-md.js';
  * @throws Error - 如果 rawResponse 為 null 或 undefined，則拋出錯誤
  */
 export function normalizeResponse(
-  rowRespons: LeetCodeGraphQLResponse['data'],
+  rawRespons: LeetCodeGraphQLResponse['data'],
 ): NormalizedProblem {
-  // 檢查 rowRespons 是否為 null 或 undefined
-  const question = rowRespons?.question;
-  if (!rowRespons || !question) {
+  // 檢查 rawRespons 是否為 null 或 undefined
+  const question = rawRespons?.question;
+  if (!rawRespons || !question) {
     throw new Error(
-      chalk.red(
-        'Error: LeetCode API response is null or undefined. Please check the URL or the network connection.',
-      ),
+      'Error: LeetCode API response is null or undefined. Please check the URL or the network connection.',
     );
   }
 
@@ -33,7 +31,7 @@ export function normalizeResponse(
     throw new Error(
       chalk.red(
         `Error: This question "${question.title}" does not have a TypeScript code snippet.` +
-          `Avaliable languages: ${question.codeSnippets.map((snippet) => snippet.langSlug).join(', ')}`,
+          `Available languages: ${question.codeSnippets.map((snippet) => snippet.langSlug).join(', ')}`,
       ),
     );
   }
