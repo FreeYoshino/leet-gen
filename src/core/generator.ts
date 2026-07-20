@@ -49,7 +49,7 @@ export async function generateWorkspace(
   // 讀取 README 、 solution 模板
   const templatesDir = path.resolve(__dirname, '../templates');
   const readmeTemplate = await fs.readFile(
-    path.join(templatesDir, 'README.md.template'),
+    path.join(templatesDir, 'readme.md.template'),
     'utf-8',
   );
   const solutionTemplate = await fs.readFile(
