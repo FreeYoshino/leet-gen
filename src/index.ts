@@ -3,6 +3,7 @@ import chalk from 'chalk';
 import { parseLeetCodeURL, ParsedLeetCodeURL } from './utils/parser.js';
 import { fetchQuestionDetail } from './core/api.js';
 import { normalizeResponse } from './utils/normalizer.js';
+import { generateWorkspace } from './core/generator.js';
 
 program
   .name('leet-gen')
@@ -26,6 +27,9 @@ program
 
       const normalized = normalizeResponse(questionInfo);
       console.log(chalk.green(`Normalized question details successfully!`));
+
+      const workspacePath = await generateWorkspace(normalized, process.cwd());
+      console.log(chalk.blue(`\nWorkspace ready at ${workspacePath}`));
 
       console.log(chalk.white(`Question Info:`));
       console.log(chalk.white(`ID: ${normalized.questionFrontendId}`));

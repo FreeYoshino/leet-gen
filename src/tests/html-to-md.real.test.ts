@@ -22,12 +22,8 @@ describe.runIf(runRealLeetCodeTest)(
       expect(questionData?.question?.content).toBeTruthy();
 
       const question = questionData!.question!;
-      const markdown = htmlToMarkdown(question.content, {
-        title: {
-          text: `${question.questionFrontendId}. ${question.title}`,
-          url: `https://leetcode.com/problems/${question.titleSlug}/description/`,
-        },
-      });
+      const markdownBody = htmlToMarkdown(question.content);
+      const markdown = `# [${question.questionFrontendId}. ${question.title}](https://leetcode.com/problems/${question.titleSlug}/description/)\n\n${markdownBody}`;
 
       console.log('\n===== Converted Markdown =====\n');
       console.log(markdown);
