@@ -1,12 +1,5 @@
 import TurndownService from 'turndown';
 
-export interface HtmlToMarkdownOptions {
-  title?: {
-    text: string;
-    url: string;
-  };
-}
-
 // 這裡用 Turndown 當作 HTML 轉 Markdown 的核心引擎，並統一輸出風格。
 const turndownService = new TurndownService({
   codeBlockStyle: 'fenced',
@@ -125,20 +118,13 @@ turndownService.addRule('leetcodeTable', {
  * @param html - 要轉換的 HTML 字串
  * @returns 轉換後的 Markdown 字串
  */
-export function htmlToMarkdown(
-  html: string,
-  options: HtmlToMarkdownOptions = {},
-): string {
+export function htmlToMarkdown(html: string): string {
   // 先交給 Turndown 轉換，再做少量輸出正規化，避免清單與段落間距過大。
   const markdown = turndownService
     .turndown(html)
     .replace(/^(-)\s{3,}/gm, '$1 ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-
-  if (options.title) {
-    return `# [${options.title.text}](${options.title.url})\n\n${markdown}`;
-  }
 
   return markdown;
 }
