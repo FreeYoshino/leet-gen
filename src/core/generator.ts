@@ -79,6 +79,6 @@ export async function generateWorkspace(
     chalk.green(`Generated: ${path.join(workspacePath, 'solution.ts')}`),
   );
 
-  console.log(chalk.blue(`\nWorkspace ready at :${workspacePath}`));
+  console.log(chalk.blue(`\nWorkspace ready at ${workspacePath}`));
   return workspacePath;
 }
