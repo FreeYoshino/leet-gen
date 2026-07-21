@@ -10,7 +10,8 @@ program
 
 // 子命令: leet-gen gen <input> - 生成LeetCode題目解題工作區
 program
-  .command('gen <input>')
+  // 設置 gen 命令為默認命令，當用戶不指定子命令時，將執行 gen 命令
+  .command('gen <input>', { isDefault: true })
   .description('Generate a LeetCode solution workspace for the given problem.')
   .argument('<input>', 'LeetCode problem URL or slug (e.g., two-sum)')
   .option(
