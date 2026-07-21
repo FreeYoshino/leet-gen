@@ -3,6 +3,13 @@ import chalk from 'chalk';
 import { genCommand, GenOptions } from './commands/gen.js';
 import { getCommand } from './commands/get.js';
 
+const handleError = (error: unknown) => {
+  console.error(chalk.red(`Error:`));
+  if (error instanceof Error) {
+    console.error(chalk.red(error.message));
+  }
+};
+
 program
   .name('leet-gen')
   .description('A CLI tool to generate LeetCode solution workspace.')
@@ -22,10 +29,7 @@ program
     try {
       await genCommand(input, options);
     } catch (error) {
-      console.error(chalk.red(`Error:`));
-      if (error instanceof Error) {
-        console.error(chalk.red(error.message));
-      }
+      handleError(error);
     }
   });
 
@@ -38,10 +42,7 @@ program
     try {
       await getCommand(input);
     } catch (error) {
-      console.error(chalk.red(`Error:`));
-      if (error instanceof Error) {
-        console.error(chalk.red(error.message));
-      }
+      handleError(error);
     }
   });
 
