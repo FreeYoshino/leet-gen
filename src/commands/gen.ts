@@ -7,7 +7,7 @@ import { generateWorkspace } from '../core/generator.js';
 /**
  * 選項介面，用於指定生成工作區的輸出目錄
  */
-interface GenOptions {
+export interface GenOptions {
   output?: string;
 }
 
