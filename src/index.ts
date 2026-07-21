@@ -28,5 +28,21 @@ program
     }
   });
 
+// 子命令: leet-gen get <input> - 獲取LeetCode題目詳細資訊
+program
+  .command('get <input>')
+  .description('Fetch detailed information for a LeetCode problem.')
+  .argument('<input>', 'LeetCode problem URL or slug (e.g., two-sum)')
+  .action(async (input: string) => {
+    try {
+      await getCommand(input);
+    } catch (error) {
+      console.error(chalk.red(`Error:`));
+      if (error instanceof Error) {
+        console.error(chalk.red(error.message));
+      }
+    }
+  });
+
 // 解析終端機輸入的參數
 program.parse(process.argv);
