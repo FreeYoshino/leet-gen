@@ -16,8 +16,12 @@
     "test:watch": "vitest"
   },
   "keywords": [],
-  "author": "",
+  "author": "FreeYoshino",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreeYoshino/leet-gen.git"
+  },
   "description": "A CLI tool to generate LeetCode solution workspace.",
   "dependencies": {
     "axios": "^1.15.0",
